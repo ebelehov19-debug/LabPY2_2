@@ -6,8 +6,6 @@ from src.contracts.exceptions import (
     TaskValidationError,
     InvalidTaskStatusTransitionError
 )
-
-
 class TestTaskCreation:
     """Тесты создания задачи."""
     
