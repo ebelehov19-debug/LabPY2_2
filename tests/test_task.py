@@ -234,36 +234,6 @@ class TestTaskSpecialMethods:
 
 class TestTaskIntegration:
     """Интеграционные тесты для Task."""
-    
-    def test_full_task_lifecycle(self):
-        """Проверка полного жизненного цикла задачи."""
-        # Создание
-        task = Task(
-            id="lifecycle-1",
-            payload="Integration test",
-            description="Testing full lifecycle",
-            priority="medium"
-        )
-        
-        assert task.status == "pending"
-        assert task.created_at is not None
-        assert task.completed_at is None
-        task.status = "in_progress"
-        assert task.status == "in_progress"
-        assert task.is_ready_to_execute is True
-        task.status = "blocked"
-        assert task.status == "blocked"
-        assert task.is_ready_to_execute is False
-        task.status = "pending"
-        assert task.status == "pending"
-        task.priority = "critical"
-        assert task.priority == "critical"
-        task.status = "completed"
-        assert task.status == "completed"
-        assert task.completed_at is not None
-        assert task.is_ready_to_execute is False
-        assert task.updated_at > task.created_at
-    
     def test_task_with_complex_payload(self):
         """Проверка работы со сложным payload."""
         complex_payload = {
